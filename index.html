@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ka-Ching!</title>
+<meta name="description" content="Monatliche Kosten, Sonderzahlungen und Erspartes im Blick. Alle Daten bleiben auf dem Handy.">
+<meta name="theme-color" content="#570d0d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ka-Ching!">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{--acc:#b5726d;--pri:#570d0d;--pri2:#864646;--bg:#f8f2f2;--card:#fff;--ink:#2a1515;--mute:#7a6262;--line:#efe3e3;--soft:#f3e6e6;--fill:#ddb4b1;--neg:#b3261e;
+ background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+body.dark{--pri:#e3b9b6;--pri2:#c79390;--bg:#170c0c;--card:#241414;--ink:#f6ecec;--mute:#bfa5a5;--line:#3a2424;--soft:#2e1a1a;--fill:#6e3434;--neg:#ff8a80}
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none}
+.app{max-width:480px;margin:0 auto;min-height:100%;position:relative}
+.scr{padding:calc(env(safe-area-inset-top) + 10px) 18px calc(env(safe-area-inset-bottom) + 100px)}
+.brand{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-top:4px}
+.h{font-size:26px;font-weight:800;margin:2px 0 0;color:var(--pri);letter-spacing:-.01em}
+.sub{font-size:13.5px;color:var(--mute);margin:0 0 14px}
+.cd{background:var(--card);border-radius:20px;padding:12px 16px;margin-bottom:12px}
+.lbl{font-size:12.5px;color:var(--mute);font-weight:500;margin-bottom:2px}
+.sec{font-size:13px;color:var(--mute);font-weight:600;margin:16px 4px 6px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;padding:11px 0;border-bottom:1px solid var(--line)}
+.r:last-child{border:0}
+.r b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tap{cursor:pointer}.tap:active{opacity:.6}
+.big{font-size:32px;font-weight:800;color:var(--pri);line-height:1.05;font-variant-numeric:tabular-nums}
+.neg{color:var(--neg)!important}
+.ntf{background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:12px;border:2px solid var(--acc);font-size:14px;display:flex;gap:12px}
+.ntf .ic{font-size:22px;color:var(--acc);margin-top:1px}
+.ntf b{font-weight:700}
+.ok{border-color:var(--line)}.ok .ic{color:var(--pri2)}
+.mlbl{font-size:13px;color:var(--acc);font-weight:700;margin:2px 0}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);flex:1}
+.bar i{display:block;height:100%}
+.prog{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.tg{width:48px;height:28px;border-radius:14px;background:var(--pri);position:relative;flex:none;cursor:pointer;border:0;padding:0}
+body.dark .tg{background:var(--acc)}
+.tg::after{content:"";position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+.tg[aria-checked=false]{background:#cdbdbd!important}.tg[aria-checked=false]::after{right:23px}
+.inp{width:130px;font:inherit;font-size:16px;text-align:right;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 8px}
+.empty{text-align:center;color:var(--mute);font-size:14px;padding:18px 0}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.yr{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.yr b{font-size:17px;font-weight:800;color:var(--pri)}
+.yr button{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--pri);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pill{font-size:11px;background:var(--soft);color:var(--pri2);border-radius:999px;padding:1px 8px;font-weight:600}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:15px;padding:12px;border-radius:14px;border:0;cursor:pointer;background:#570d0d;color:#fff;margin-top:8px}
+.btn.light{background:var(--soft);color:var(--pri)}
+.btn.danger{background:transparent;color:var(--neg);border:1.5px solid var(--line)}
+.sw{display:flex;gap:12px;flex-wrap:wrap;padding:8px 0}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--pri)}
+.welcome{text-align:center;padding:10px 6px 4px}
+.welcome p{margin:6px 0 12px;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 136px);transform:translateX(-50%);background:#2a1515;color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;z-index:20;opacity:0;transition:.2s;pointer-events:none;max-width:90%}
+.toast.show{opacity:1}
+
+/* Menüleiste */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;height:calc(60px + env(safe-area-inset-bottom));z-index:3}
+.nav>svg{position:absolute;left:0;right:0;top:0;display:block}
+.nav .fill{position:absolute;left:0;right:0;top:59px;bottom:0;background:#570d0d}
+body.dark .nav .fill{background:#0e0606}
+.items{position:absolute;left:0;right:0;top:0;height:60px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:0 6px 8px}
+.nb{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;color:#d6aeab;cursor:pointer;user-select:none;-webkit-user-select:none}
+.nb .ic{font-size:21px}
+.nb.on{color:#fff}
+.mid{position:absolute;left:50%;top:-20px;margin-left:-27px;width:54px;height:54px;border-radius:50%;background:#864646;box-shadow:0 0 0 5px var(--bg);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer}
+.mid.on{background:var(--acc)}
+.mid .ic{font-size:25px}
+.fab{position:fixed;right:max(18px, calc(50% - 222px));bottom:calc(env(safe-area-inset-bottom) + 74px);width:50px;height:50px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;border:0;box-shadow:0 4px 12px rgba(60,0,0,.22);z-index:2}
+[role=button]:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* Bearbeiten-Blatt */
+.shade{position:fixed;inset:0;background:rgba(40,5,5,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.shade.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 22px)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet label{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:10px}
+.sheet input,.sheet select{display:block;width:100%;font:inherit;font-size:16px;margin-top:4px;padding:11px 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;-webkit-appearance:none;appearance:none}
+.btns{display:flex;gap:8px;margin-top:6px}
+.btns .btn{margin:0}
+</style>
+</head>
+<body>
+<div class="app">
+ <main class="scr" id="scr"></main>
+</div>
+<button class="fab" id="fab" type="button" aria-label="Neuer Eintrag"><i class="ti ti-plus"></i></button>
+<nav class="nav" id="nav" aria-label="Menü">
+ <svg viewBox="0 0 340 60" preserveAspectRatio="none" width="100%" height="60" aria-hidden="true"><path id="navpath" d="M0 16 Q0 2 14 2 H128 C140 2 140 34 170 34 C200 34 200 2 212 2 H326 Q340 2 340 16 V61 H0 Z" fill="#570d0d"/></svg>
+ <div class="fill"></div>
+ <div class="items">
+  <div class="nb" role="button" tabindex="0" data-t="mon"><i class="ti ti-repeat"></i><span>Monatlich</span></div>
+  <div class="nb" role="button" tabindex="0" data-t="jahr"><i class="ti ti-calendar-event"></i><span>Jährlich</span></div>
+  <div></div>
+  <div class="nb" role="button" tabindex="0" data-t="spar"><i class="ti ti-coins"></i><span>Sparen</span></div>
+  <div class="nb" role="button" tabindex="0" data-t="set"><i class="ti ti-settings"></i><span>Settings</span></div>
+ </div>
+ <div class="mid" role="button" tabindex="0" data-t="home" aria-label="Übersicht"><i class="ti ti-wallet"></i></div>
+</nav>
+<div class="shade" id="shade"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="imp" accept=".json,application/json" hidden>
+
+<script>
+{
+const VERSION='1.2';
+const M=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const ML=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const ICONS={wallet:'M17 8V5a1 1 0 0 0-1-1H6a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6M20 12v4h-4a2 2 0 0 1 0-4h4',
+ repeat:'M4 12V9a3 3 0 0 1 3-3h13m-3-3 3 3-3 3M20 12v3a3 3 0 0 1-3 3H4m3 3-3-3 3-3',
+ 'calendar-event':'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M8 15h2v2H8z',
+ 'calendar-due':'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M12 15.5a.5.5 0 1 0 0 1 .5.5 0 1 0 0-1',
+ coins:'M9 14c0 1.66 2.69 3 6 3s6-1.34 6-3-2.69-3-6-3-6 1.34-6 3M9 14v4c0 1.66 2.69 3 6 3s6-1.34 6-3v-4M3 6c0 1.07 1.14 2.06 3 2.6s4.14.54 6 0 3-1.53 3-2.6-1.14-2.06-3-2.6-4.14-.54-6 0S3 4.93 3 6M3 6v10c0 .89.77 1.45 2 2M3 11c0 .89.77 1.45 2 2',
+ settings:'M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1',
+ plus:'M12 5v14M5 12h14','chev-l':'M15 6l-6 6 6 6','chev-r':'M9 6l6 6-6 6',
+ bell:'M10 5a2 2 0 1 1 4 0 7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6M9 17v1a3 3 0 0 0 6 0v-1',
+ 'bell-ringing':'M10 5a2 2 0 1 1 4 0 7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6M9 17v1a3 3 0 0 0 6 0v-1M21 6.7a11 11 0 0 0-2.3-3.7M3 6.7A11 11 0 0 1 5.3 3',
+ 'circle-check':'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M9 12l2 2 4-4',
+ download:'M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12',
+ upload:'M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5 5 5M12 4v12',
+ 'calendar-plus':'M12.5 21H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M16 3v4M8 3v4M4 11h16M16 19h6M19 16v6'};
+const icons=()=>document.querySelectorAll('i.ti').forEach(el=>{const n=[...el.classList].find(c=>c.startsWith('ti-'))?.slice(3);el.outerHTML=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n]||''}"/></svg>`});
+
+const COL=[['#b5726d','Altrosa'],['#9d4b4b','Rost'],['#c2863e','Messing'],['#8a6a85','Pflaume'],['#570d0d','Bordeaux']];
+const LS='kaching-v1';
+const EMPTY={inc:0,mon:[],yr:[],sav:{start:0,goalOn:false,goal:0,e:{}},ntf:{first:true,time:'09:00'}};
+const CFG0={hint:true,house:true,saved:true,kal:true,list:false,dark:false,acc:'#b5726d'};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const norm=d=>{const x={...clone(EMPTY),...(d||{})};x.sav={...clone(EMPTY.sav),...(x.sav||{})};x.ntf={...clone(EMPTY.ntf),...(x.ntf||{})};x.mon=Array.isArray(x.mon)?x.mon:[];x.yr=Array.isArray(x.yr)?x.yr:[];return x};
+
+let D=clone(EMPTY),C={...CFG0};
+try{const s=JSON.parse(localStorage.getItem(LS));if(s){D=norm(s.D);C={...CFG0,...(s.C||{})}}}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify({D,C,at:Date.now()}))}catch(e){toast('Speichern nicht möglich – ist der Speicher voll?')}};
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+let tab='home',edit=null,openM=null;
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(n)?n:0};
+const f=v=>{v=v||0;const d=Number.isInteger(Math.round(v*100)/100)?0:2;return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d}).format(v)};
+const today=()=>new Date();
+let cur=today().getMonth(),Y=today().getFullYear(),sy=Y;
+const k=(y,m)=>y+'-'+m;
+const mS=()=>D.mon.reduce((a,x)=>a+num(x.b),0);
+const yIn=m=>D.yr.filter(x=>x.m===m);
+const yS=m=>yIn(m).reduce((a,x)=>a+num(x.b),0);
+const savY=y=>M.reduce((a,_,m)=>a+num(D.sav.e[k(y,m)]),0);
+const savTotal=()=>num(D.sav.start)+Object.values(D.sav.e).reduce((a,v)=>a+num(v),0);
+const goal=()=>D.sav.goalOn?num(D.sav.goal):0;
+let tt;const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)};
+
+/* Geldbeutel: Scheine schauen weiter heraus, je näher das Sparziel ist */
+function wallet(pct){
+ const p=Math.min(1,Math.max(0,pct)),t1=38-30*p,t2=42-24*p;
+ return `<svg width="100" height="92" viewBox="0 0 100 92" aria-hidden="true" style="flex:none">
+  <rect x="24" y="${t2}" width="52" height="40" rx="6" fill="#f6eaea" stroke="#570d0d" stroke-width="5" transform="rotate(-8 50 ${t2+20})"/>
+  <rect x="20" y="${t1}" width="54" height="40" rx="6" fill="var(--fill)" stroke="#570d0d" stroke-width="5"/>
+  <circle cx="47" cy="${t1+12}" r="5" fill="none" stroke="#570d0d" stroke-width="3.5"/>
+  <rect x="8" y="34" width="84" height="52" rx="14" fill="#f6eaea" stroke="#570d0d" stroke-width="6"/>
+  <rect x="56" y="48" width="36" height="24" rx="10" fill="var(--acc)" stroke="#570d0d" stroke-width="5"/>
+  <circle cx="68" cy="60" r="3.5" fill="#fff"/>
+  <path d="M18 46 H40" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`;
+}
+function detail(m){
+ const items=[...D.mon.map(x=>[x.n,x.b,0]),...yIn(m).map(x=>[x.n,x.b,1])];
+ if(!items.length)return `<div style="background:var(--soft);border-radius:14px;padding:8px 12px;margin:4px 0 8px;font-size:13px;color:var(--mute)">Noch keine Kosten eingetragen.</div>`;
+ return `<div style="background:var(--soft);border-radius:14px;padding:4px 12px;margin:4px 0 8px">${items.map(([a,b,o])=>`<div class="r" style="padding:6px 0;font-size:13.5px"><span>${esc(a)||'Ohne Namen'} ${o?'<span class="pill">einmalig</span>':''}</span><b>${f(num(b))}</b></div>`).join('')}<div class="r" style="padding:6px 0;font-size:13.5px"><span><b>Gesamt ${ML[m]}</b></span><b>${f(mS()+yS(m))}</b></div></div>`;
+}
+function kalender(){
+ const mx=Math.max(1,...M.map((_,i)=>mS()+yS(i))),inc=num(D.inc);
+ return `<div class="sec">Kalender · was du wann zahlst</div><div class="cd">${M.map((m,i)=>{const t=mS()+yS(i),l=inc-t;return `<div class="r tap" role="button" tabindex="0" data-m="${i}" aria-expanded="${openM===i}" style="padding:8px 0"><span style="width:32px;font-weight:${i===cur?800:400};color:${i===cur?'var(--pri)':'inherit'}">${m}</span><span class="bar"><i style="width:${mS()/mx*100}%;background:var(--pri)"></i><i style="width:${yS(i)/mx*100}%;background:var(--acc)"></i></span><b style="width:76px;text-align:right" class="${inc&&l<0?'neg':''}">${f(inc?l:t)}</b></div>${openM===i?detail(i):''}`}).join('')}
+  <div class="legend"><span><i style="background:var(--pri)"></i>monatlich</span><span><i style="background:var(--acc)"></i>Sonderzahlung</span><span style="margin-left:auto">${inc?'rechts: bleibt':'rechts: Summe'}</span></div></div>`;
+}
+
+const V={
+ home(){
+  const inc=num(D.inc),left=inc-mS()-yS(cur),nx=(cur+1)%12,parts=[];
+  parts.push(`<div class="brand">Ka-Ching!</div><p class="h">${ML[cur]} ${Y}</p><p class="sub">So sieht dein Monat aus.</p>`);
+  if(!D.mon.length&&!D.yr.length){
+   parts.push(`<div class="cd welcome">${wallet(.4)}<p class="h" style="font-size:20px">Willkommen!</p><p>Trag deine festen monatlichen Kosten und deine Sonderzahlungen ein. Alles bleibt nur auf diesem Handy.</p>
+    <button class="btn" type="button" data-t="mon">Monatliche Kosten eintragen</button><button class="btn light" type="button" data-t="jahr">Sonderzahlungen eintragen</button></div>`);
+  }
+  if(C.hint&&D.yr.length){
+   /* Nur der Ausblick auf den nächsten Monat – „Ka-Ching!“ gibt es als Erinnerung im Handy-Kalender */
+   const b=yIn(nx);
+   if(b.length)parts.push(`<div class="ntf"><i class="ti ti-calendar-due"></i><div><b>Im ${ML[nx]}</b><br>Kommen ${f(yS(nx))} dazu: ${esc(b.map(x=>x.n).join(', '))}.</div></div>`);
+  }
+  /* Fixkosten diesen Monat – mit dem Geldbeutel */
+  if(C.house)parts.push(`<div class="cd"><div style="display:flex;gap:12px;align-items:center">${wallet(.5)}<div><div class="lbl">Fixkosten diesen Monat</div><div class="big">${f(mS()+yS(cur))}</div>${yS(cur)?`<div class="lbl">inkl. ${f(yS(cur))} Sonderzahlung</div>`:''}</div></div>
+   <div class="r"><span>Monatliche Kosten</span><b>${f(mS())}</b></div><div class="r"><span>Sonderzahlungen im ${ML[cur]}</span><b>${f(yS(cur))}</b></div>${inc?`<div class="r"><span>Bleibt von ${f(inc)}</span><b class="${left<0?'neg':''}">${f(left)}</b></div>`:''}</div>`);
+  /* Insgesamt gespart – nur was unter „Sparen“ eingetragen ist */
+  if(C.saved){const tot=savTotal(),g=goal(),thisM=D.sav.e[k(Y,cur)];
+   parts.push(`<div class="cd tap" role="button" tabindex="0" data-t="spar"><div style="display:flex;gap:14px;align-items:center"><span style="flex:none;width:54px;height:54px;border-radius:50%;background:var(--soft);color:var(--pri);display:flex;align-items:center;justify-content:center;font-size:28px"><i class="ti ti-coins"></i></span><div><div class="lbl">Insgesamt gespart</div><div class="big" style="font-size:28px">${f(tot)}</div></div></div>
+    ${g?`<div class="prog"><i style="width:${Math.min(100,tot/g*100)}%"></i></div><div class="lbl">${Math.round(tot/g*100)} % von ${f(g)} Sparziel</div>`:''}
+    <div class="r" style="padding-bottom:2px"><span>Dieses Jahr</span><b>${f(savY(Y))}</b></div>
+    <div class="lbl" style="margin-top:4px">${thisM!=null?`${ML[cur]}: +${f(num(thisM))}`:`<span style="color:var(--acc)">${ML[cur]} noch nicht eingetragen – hier tippen</span>`}</div></div>`)}
+  if(C.kal)parts.push(kalender());
+  if(C.list)parts.push(`<div class="sec">Was diesen Monat abgeht</div><div class="cd">${[...D.mon.map(x=>[x.n,x.b,0]),...yIn(cur).map(x=>[x.n,x.b,1])].map(([n,b,o])=>`<div class="r"><span>${esc(n)||'Ohne Namen'} ${o?'<span class="pill">einmalig</span>':''}</span><b>${f(num(b))}</b></div>`).join('')||'<p class="empty">Noch nichts eingetragen.</p>'}</div>`);
+  return parts.join('');
+ },
+ mon(){return `<p class="h">Monatlich</p><p class="sub">Jeden Monat gleich · ${f(mS())}</p>
+  <div class="cd">${D.mon.map((x,i)=>`<div class="r tap" role="button" tabindex="0" data-e="mon.${i}"><span>${esc(x.n)||'Ohne Namen'}</span><b>${f(num(x.b))}</b></div>`).join('')||'<p class="empty">Noch nichts eingetragen.<br>Tippe auf Plus, z. B. für Miete, Strom oder Handy.</p>'}</div>
+  ${D.mon.length?'<p class="sub">Tippe auf einen Eintrag, um ihn zu ändern oder zu löschen.</p>':''}`},
+ jahr(){const ms=[...new Set(D.yr.map(x=>x.m))].sort((a,b)=>a-b);return `<p class="h">Jährlich</p><p class="sub">Sonderzahlungen im Jahr · ${f(D.yr.reduce((a,x)=>a+num(x.b),0))}</p>
+  ${ms.map(m=>`<div class="cd"><div class="mlbl">${ML[m]} · ${f(yS(m))}</div>${D.yr.map((x,i)=>x.m===m?`<div class="r tap" role="button" tabindex="0" data-e="yr.${i}"><span>${esc(x.n)||'Ohne Namen'}</span><b>${f(num(x.b))}</b></div>`:'').join('')}</div>`).join('')||'<div class="cd"><p class="empty">Noch nichts eingetragen.<br>Tippe auf Plus, z. B. für Versicherungen oder Kfz-Steuer.</p></div>'}`},
+ spar(){const tot=savTotal(),g=goal();
+  return `<p class="h">Sparen</p><p class="sub">Trag jeden Monat ein, was du zurückgelegt hast.</p>
+  <div class="cd" style="display:flex;gap:12px;align-items:center">${wallet(g?tot/g:.5)}<div style="flex:1"><div class="lbl">insgesamt gespart</div><div class="big">${f(tot)}</div>
+   ${g?`<div class="prog"><i style="width:${Math.min(100,tot/g*100)}%"></i></div><div class="lbl">${Math.round(tot/g*100)} % von ${f(g)} · noch ${f(Math.max(0,g-tot))}</div>`:''}</div></div>
+  <div class="yr"><button type="button" id="y-prev" aria-label="Vorjahr"><i class="ti ti-chev-l"></i></button><div style="text-align:center"><b>${sy}</b><div class="lbl">${f(savY(sy))} gespart</div></div><button type="button" id="y-next" aria-label="Nächstes Jahr" ${sy>=Y?'disabled style="opacity:.3"':''}><i class="ti ti-chev-r"></i></button></div>
+  <div class="cd">${M.map((m,i)=>{const v=D.sav.e[k(sy,i)],fut=sy===Y&&i>cur,now=sy===Y&&i===cur;return `<div class="r ${fut?'':'tap'}" ${fut?'':`role="button" tabindex="0" data-s="${i}"`} style="padding:9px 0;${fut?'opacity:.4':''}"><span style="font-weight:${now?800:400}">${ML[i]}</span><b>${v!=null?f(num(v)):`<span style="color:${now?'var(--acc)':'var(--mute)'};font-weight:500">${now?'eintragen':'–'}</span>`}</b></div>`}).join('')}</div>
+  <div class="cd"><div class="r"><span>Sparziel</span><button class="tg" type="button" role="switch" aria-checked="${!!D.sav.goalOn}" id="s-goalon" aria-label="Sparziel"></button></div>
+   ${D.sav.goalOn?`<div class="r"><span>Ziel (€)</span><input class="inp" id="s-goal" inputmode="decimal" value="${num(D.sav.goal)||''}" placeholder="z. B. 10000"></div>`:''}</div>
+  <div class="cd"><div class="r"><span>Schon vorher gespart</span><input class="inp" id="s-start" inputmode="decimal" value="${num(D.sav.start)||''}" placeholder="0"></div></div>
+  ${D.sav.goalOn?'<p class="sub">Die Scheine im Geldbeutel wachsen, je näher du deinem Sparziel kommst.</p>':''}`},
+ set(){const n=D.ntf,sw=(id,on,t)=>`<div class="r"><span>${t}</span><button class="tg" type="button" role="switch" aria-checked="${!!on}" id="${id}" aria-label="${t}"></button></div>`;
+  const pm=[...Array(12).keys()].map(j=>(cur+j)%12).find(m=>yIn(m).length);
+  return `<p class="h">Einstellungen</p><p class="sub">Alles bleibt auf diesem Handy.</p>
+  <div class="cd"><div class="r"><span>Einkommen netto</span><input class="inp" id="s-inc" inputmode="decimal" value="${num(D.inc)||''}" placeholder="optional"></div></div>
+  <div class="sec">Erinnerungen</div>
+  <div class="cd">${sw('s-first',n.first,'Sonderzahlungen am 1. des Monats ankündigen')}
+   ${n.first?`<div class="r"><span>Uhrzeit</span><input class="inp" type="time" id="s-time" value="${esc(n.time)}" style="width:120px"></div>`:''}</div>
+  ${n.first?(pm==null?`<p class="sub" style="margin:0 4px 12px">Noch keine Sonderzahlungen eingetragen.</p>`:`<div class="ntf"><i class="ti ti-bell"></i><div><b>Vorschau · 1. ${ML[pm]}, ${esc(n.time)} Uhr</b><br>Ka-Ching! Diesen Monat ${yIn(pm).length>1?'kommen Sonderzahlungen':'kommt eine Sonderzahlung'} von ${f(yS(pm))} dazu (${esc(yIn(pm).map(x=>x.n).join(', '))}).</div></div>
+   <button class="btn" type="button" id="ics"><i class="ti ti-calendar-plus"></i>&nbsp; In meinen Kalender eintragen</button>
+   <p class="sub" style="margin:8px 4px 12px">Die Erinnerungen kommen über deinen Handy-Kalender, jedes Jahr am 1. des Monats. Nach Änderungen einfach nochmal tippen und die alten Termine ersetzen.</p>`):''}
+  <div class="sec">Startseite zeigt</div>
+  <div class="cd">${sw('c-hint',C.hint,'Hinweis auf den nächsten Monat')}${sw('c-house',C.house,'Fixkosten diesen Monat')}${sw('c-saved',C.saved,'Insgesamt gespart')}${sw('c-kal',C.kal,'Kalender')}${sw('c-list',C.list,'Liste: was diesen Monat abgeht')}</div>
+  <div class="sec">Design</div>
+  <div class="cd"><div class="lbl" style="margin-top:6px">Akzentfarbe</div><div class="sw">${COL.map(([c,nm])=>`<button type="button" style="background:${c}" aria-label="${nm}" title="${nm}" aria-pressed="${C.acc===c}" data-col="${c}"></button>`).join('')}</div>${sw('s-dark',C.dark,'Dunkles Design')}</div>
+  <div class="sec">Daten</div>
+  <div class="cd"><div class="r tap" role="button" tabindex="0" id="exp"><span>Sicherung speichern</span><i class="ti ti-download"></i></div>
+   <div class="r tap" role="button" tabindex="0" id="impbtn"><span>Sicherung laden</span><i class="ti ti-upload"></i></div></div>
+  <p class="sub" style="margin:0 4px 12px">Speichere ab und zu eine Sicherung, z. B. in OneDrive oder „Dateien“. Damit kommst du auch auf ein neues Handy.</p>
+  <button class="btn danger" type="button" id="wipe">Alle Daten löschen</button>
+  <p class="sub" style="text-align:center;margin-top:18px">Ka-Ching! · Version ${VERSION}</p>`}
+};
+
+function go(t){tab=t;openM=null;if(t==='spar')sy=Y;render();window.scrollTo(0,0)}
+function render(){
+ const d=today();cur=d.getMonth();Y=d.getFullYear();
+ document.body.style.setProperty('--acc',C.acc);document.body.classList.toggle('dark',C.dark);
+ $('navpath').setAttribute('fill',C.dark?'#0e0606':'#570d0d');
+ document.querySelector('meta[name=theme-color]').content=C.dark?'#170c0c':'#570d0d';
+ $('scr').innerHTML=V[tab]();
+ document.querySelectorAll('#nav [data-t]').forEach(b=>{const on=b.dataset.t===tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('fab').style.display=['mon','jahr','spar'].includes(tab)?'flex':'none';
+ save();icons();
+}
+const keep=fn=>{const y=window.scrollY;fn();render();window.scrollTo(0,y)};
+
+function openSheet(kind,i){
+ edit={kind,i};
+ if(kind==='sav'){const v=D.sav.e[k(sy,i)];
+  $('sheet').innerHTML=`<div class="grab"></div><p class="h" style="font-size:20px;margin:0 0 12px">Gespart im ${ML[i]} ${sy}</p>
+   <label>Betrag (€)<input id="e-b" inputmode="decimal" value="${v!=null?num(v):''}" placeholder="0"></label>
+   <div class="btns">${v!=null?'<button class="btn danger" type="button" id="e-del">Löschen</button>':''}<button class="btn" type="button" id="e-save">Speichern</button></div>`;
+  $('shade').classList.add('open');setTimeout(()=>$('e-b')?.focus(),60);return}
+ const isY=kind==='yr',x=i==null?{n:'',b:'',m:cur}:D[kind][i];
+ $('sheet').innerHTML=`<div class="grab"></div><p class="h" style="font-size:20px;margin:0 0 12px">${i==null?'Neu':'Bearbeiten'} · ${isY?'Sonderzahlung':'monatlich'}</p>
+  <label>Bezeichnung<input id="e-n" value="${esc(x.n)}" placeholder="${isY?'z. B. Kfz-Steuer':'z. B. Strom'}" autocomplete="off"></label>
+  <label>Betrag (€)<input id="e-b" inputmode="decimal" value="${x.b===''?'':num(x.b)}" placeholder="0"></label>
+  ${isY?`<label>Fällig im<select id="e-m">${ML.map((t,j)=>`<option value="${j}"${j===x.m?' selected':''}>${t}</option>`).join('')}</select></label>`:''}
+  <div class="btns">${i!=null?'<button class="btn danger" type="button" id="e-del">Löschen</button>':''}<button class="btn" type="button" id="e-save">Speichern</button></div>`;
+ $('shade').classList.add('open');setTimeout(()=>$('e-n')?.focus(),60);
+}
+const closeSheet=()=>{$('shade').classList.remove('open');edit=null};
+
+/* Datei weitergeben: auf dem Handy über „Teilen“ (Dateien, OneDrive …), sonst als Download */
+async function giveFile(name,text,type,preferShare){
+ const file=new File([text],name,{type});
+ if(preferShare&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+/* Kalenderdatei: pro Monat mit Sonderzahlungen ein jährlicher Termin am 1. mit Erinnerung */
+function icsText(){
+ const [hh,mm]=(D.ntf.time||'09:00').split(':'),p=v=>String(v).padStart(2,'0'),e=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,c=>'\\'+c).replace(/\n/g,'\\n');
+ const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ka-Ching//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+ M.forEach((_,m)=>{const it=yIn(m);if(!it.length)return;const y=m>cur?Y:Y+1;
+  const title=`Ka-Ching! ${f(yS(m))} Sonderzahlung${it.length>1?'en':''}`;
+  L.push('BEGIN:VEVENT',`UID:kaching-monat-${m+1}@kaching.app`,`DTSTAMP:${st}`,`DTSTART:${y}${p(m+1)}01T${p(hh)}${p(mm)}00`,'DURATION:PT15M','RRULE:FREQ=YEARLY',
+   `SUMMARY:${e(title)}`,`DESCRIPTION:${e('Diesen Monat kommen dazu:\n'+it.map(x=>`${x.n}: ${f(num(x.b))}`).join('\n'))}`,
+   'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${e(title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT')});
+ L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n';
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-t]');if(t){go(t.dataset.t);return}
+ const ed=e.target.closest('[data-e]');if(ed){const[a,i]=ed.dataset.e.split('.');openSheet(a,+i);return}
+ const sv=e.target.closest('[data-s]');if(sv){openSheet('sav',+sv.dataset.s);return}
+ if(e.target.closest('#fab')){if(tab==='spar'){sy=Y;openSheet('sav',cur)}else openSheet(tab==='jahr'?'yr':'mon',null);return}
+ if(e.target.id==='shade'){closeSheet();return}
+ if(e.target.closest('#e-save')){
+  if(edit.kind==='sav'){D.sav.e[k(sy,edit.i)]=num($('e-b').value)}
+  else{const o={n:$('e-n').value.trim(),b:num($('e-b').value)};if(!o.n&&!o.b){closeSheet();return}if(edit.kind==='yr')o.m=+$('e-m').value;if(edit.i==null)D[edit.kind].push(o);else D[edit.kind][edit.i]=o}
+  closeSheet();keep(()=>{});toast('Gespeichert');return}
+ if(e.target.closest('#e-del')){if(edit.kind==='sav')delete D.sav.e[k(sy,edit.i)];else D[edit.kind].splice(edit.i,1);closeSheet();keep(()=>{});toast('Gelöscht');return}
+ if(e.target.closest('#y-prev')){keep(()=>sy--);return}
+ if(e.target.closest('#y-next')){if(sy<Y)keep(()=>sy++);return}
+ const sw={'s-first':()=>D.ntf.first=!D.ntf.first,'s-dark':()=>C.dark=!C.dark,'s-goalon':()=>D.sav.goalOn=!D.sav.goalOn,'c-hint':()=>C.hint=!C.hint,'c-house':()=>C.house=!C.house,'c-saved':()=>C.saved=!C.saved,'c-kal':()=>C.kal=!C.kal,'c-list':()=>C.list=!C.list};
+ const tg=e.target.closest('.tg');if(tg&&sw[tg.id]){keep(sw[tg.id]);return}
+ const mo=e.target.closest('[data-m]');if(mo){const m=+mo.dataset.m;keep(()=>openM=openM===m?null:m);return}
+ const col=e.target.closest('[data-col]');if(col){keep(()=>C.acc=col.dataset.col);return}
+ if(e.target.closest('#ics')){giveFile('Ka-Ching-Erinnerungen.ics',icsText(),'text/calendar',false);return}
+ if(e.target.closest('#exp')){const d=new Date(),p=v=>String(v).padStart(2,'0');giveFile(`Ka-Ching-Sicherung-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`,JSON.stringify({app:'Ka-Ching!',version:VERSION,at:d.toISOString(),D,C},null,1),'application/json',true);return}
+ if(e.target.closest('#impbtn')){$('imp').click();return}
+ if(e.target.closest('#wipe')){if(confirm('Wirklich alle Daten in Ka-Ching! löschen? Das kann nicht rückgängig gemacht werden. Speichere vorher eine Sicherung, wenn du sie noch brauchst.')){D=clone(EMPTY);go('home');toast('Alle Daten gelöscht')}return}
+});
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}
+ if(e.key==='Escape')closeSheet();
+ if(e.key==='Enter'&&e.target.closest('.sheet')&&e.target.tagName==='INPUT'){e.preventDefault();$('e-save').click()}
+});
+document.addEventListener('change',e=>{
+ const id=e.target.id;
+ if(id==='s-inc'){D.inc=num(e.target.value);save();toast('Gespeichert')}
+ if(id==='s-goal'){keep(()=>D.sav.goal=num(e.target.value))}
+ if(id==='s-start'){keep(()=>D.sav.start=num(e.target.value))}
+ if(id==='s-time'){keep(()=>D.ntf.time=e.target.value||'09:00')}
+ if(id==='imp'){const fl=e.target.files[0];e.target.value='';if(!fl)return;
+  fl.text().then(t=>{const j=JSON.parse(t),d=j.D||j;if(!Array.isArray(d.mon)||!Array.isArray(d.yr))throw 0;
+   if(!confirm('Sicherung laden? Die aktuellen Daten in der App werden dabei ersetzt.'))return;
+   D=norm(d);if(j.C)C={...CFG0,...j.C};go('home');toast('Sicherung geladen')}).catch(()=>toast('Das ist keine Ka-Ching!-Sicherung.'))}
+});
+/* Beim Zurückkehren in die App den Monat aktualisieren */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!edit)render()});
+/* Offline-Fähigkeit (nur über https oder localhost) */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Ka-Ching!",
+  "short_name": "Ka-Ching!",
+  "description": "Monatliche Kosten, Sonderzahlungen und Erspartes im Blick. Alle Daten bleiben auf dem Handy.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f2f2",
+  "theme_color": "#570d0d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
